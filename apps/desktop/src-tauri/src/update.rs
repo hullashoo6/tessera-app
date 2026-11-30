@@ -87,25 +87,6 @@ pub fn open_download_page(app: AppHandle) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::is_newer;
-
-    #[test]
-    fn tests_do_not_run_as_a_store_package() {
-        assert!(!super::store_managed());
-    }
-
-    #[test]
-    fn versions_compare_numerically() {
-        assert!(is_newer("0.10.0", "0.9.9"));
-        assert!(is_newer("1.0.0", "0.1.0"));
-        assert!(!is_newer("0.1.0", "0.1.0"));
-        assert!(!is_newer("0.0.9", "0.1.0"));
-        assert!(!is_newer("garbage", "0.1.0"));
-    }
-}
-
 /// Fetches a small public JSON document over HTTPS (10 s limit, no
 /// redirects, no cookies). Used only for the update check; it sends nothing
 /// but the request itself.
@@ -126,4 +107,23 @@ fn https_get_json(url: &str) -> Result<serde_json::Value, String> {
         .read_to_string()
         .map_err(|e| e.to_string())?;
     serde_json::from_str(&text).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_newer;
+
+    #[test]
+    fn tests_do_not_run_as_a_store_package() {
+        assert!(!super::store_managed());
+    }
+
+    #[test]
+    fn versions_compare_numerically() {
+        assert!(is_newer("0.10.0", "0.9.9"));
+        assert!(is_newer("1.0.0", "0.1.0"));
+        assert!(!is_newer("0.1.0", "0.1.0"));
+        assert!(!is_newer("0.0.9", "0.1.0"));
+        assert!(!is_newer("garbage", "0.1.0"));
+    }
 }
