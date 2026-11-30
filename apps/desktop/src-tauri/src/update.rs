@@ -65,10 +65,9 @@ pub async fn check_update(app: AppHandle) -> Result<UpdateDto, String> {
             latest: None,
         });
     }
-    let doc =
-        tauri::async_runtime::spawn_blocking(|| https_get_json(LATEST_URL))
-            .await
-            .map_err(|_| "The update check stopped unexpectedly.".to_string())??;
+    let doc = tauri::async_runtime::spawn_blocking(|| https_get_json(LATEST_URL))
+        .await
+        .map_err(|_| "The update check stopped unexpectedly.".to_string())??;
     let latest = doc
         .get("version")
         .and_then(|v| v.as_str())
